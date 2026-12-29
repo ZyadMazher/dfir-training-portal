@@ -94,3 +94,7 @@ Production checklist:
 - [ ] Email notifications
 - [ ] File retention job
 - [ ] Self-service password reset
+
+## License
+
+[MIT](LICENSE)

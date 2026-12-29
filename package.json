@@ -2,6 +2,7 @@
   "name": "dfir-training-portal",
   "private": true,
   "version": "0.1.0",
+  "license": "MIT",
   "description": "Invite-only, multi-tenant DFIR training portal: cases, evidence, deliverables and review",
   "workspaces": [
     "api",
