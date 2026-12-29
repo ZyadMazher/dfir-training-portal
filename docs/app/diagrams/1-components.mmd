@@ -1,0 +1,11 @@
+flowchart TB
+  SPA["Browser: React single-page app<br/>Vite, TypeScript, React Router<br/>token kept in browser storage"]
+  WEB["web (nginx)<br/>serves the app and its font, proxies /api"]
+  API["api (Node, Express, TypeScript)<br/>routes, middleware, services"]
+  SPA -- "HTTPS /api with Bearer token" --> WEB
+  WEB --> API
+  API --> DB[("PostgreSQL<br/>users, cases, submissions,<br/>access requests, audit log")]
+  API --> FS[("File storage<br/>tenants/org/cases/case")]
+  API -- "scan uploads" --> AV["clamav<br/>virus scanner"]
+  API -- "sign-in codes" --> MAIL["Company mail relay<br/>(SMTP)"]
+  API -. "codes by text (optional)" .-> SMS["Twilio"]

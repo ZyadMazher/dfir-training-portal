@@ -1,0 +1,22 @@
+# Automatic HTTPS (Let's Encrypt) works when the server is reachable from the internet on 80/443.
+# For an internal CA / company certificate, replace the site block with:
+#   {$LABS_DOMAIN} {
+#     tls /certs/labs.crt /certs/labs.key     (mount ./certs:/certs:ro in the compose file)
+#     ...
+#   }
+{$LABS_DOMAIN} {
+	encode gzip
+	request_body {
+		max_size 105MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "same-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
+		-Server
+	}
+	reverse_proxy web:80
+}

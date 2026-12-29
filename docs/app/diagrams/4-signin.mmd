@@ -1,0 +1,25 @@
+sequenceDiagram
+  autonumber
+  actor U as Person
+  participant W as Web app
+  participant A as API
+  participant DB as PostgreSQL
+  participant M as Mail relay
+  U->>W: email + password
+  W->>A: POST /api/auth/login
+  A->>DB: find user, compare password hash
+  alt wrong email or password
+    A-->>W: 401 (same timing for unknown emails)
+  else password correct and two-step sign-in on
+    A->>DB: new login challenge (hashed 6-digit code)
+    A->>M: send code
+    A-->>W: mfaRequired, challenge id, masked address
+    U->>W: 6-digit code
+    W->>A: POST /api/auth/verify-otp
+    A->>DB: count attempt, compare hash, mark used
+    A-->>W: token (8 hours)
+  end
+  Note over W,A: Every later request carries the token
+  W->>A: any /api request
+  A->>DB: re-read user: removed? role changed? password changed since token?
+  A-->>W: data, or 401 and the app returns to the login page

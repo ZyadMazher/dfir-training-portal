@@ -1,0 +1,147 @@
+/* Inter is bundled locally so the portal works on networks without internet access. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/**
+ * Design tokens for the portal UI.
+ */
+
+:root {
+  /* Primary — orange */
+  --ui-color-primary-50: #fff8eb;
+  --ui-color-primary-100: #ffefc7;
+  --ui-color-primary-200: #ffdc8a;
+  --ui-color-primary-300: #ffc54d;
+  --ui-color-primary-400: #ffb84a;
+  --ui-color-primary-500: #faa61a;
+  --ui-color-primary-600: #e09210;
+  --ui-color-primary-700: #b8730c;
+  --ui-color-primary-800: #8f580d;
+  --ui-color-primary-900: #6b420c;
+
+  /* Secondary — slate navy */
+  --ui-color-secondary-50: #f2f5f7;
+  --ui-color-secondary-100: #dfe6ea;
+  --ui-color-secondary-200: #bcc9d1;
+  --ui-color-secondary-300: #8fa3b0;
+  --ui-color-secondary-400: #5a6a74;
+  --ui-color-secondary-500: #3d4f5a;
+  --ui-color-secondary-600: #2c3c46;
+  --ui-color-secondary-700: #202e36;
+  --ui-color-secondary-800: #15171c;
+  --ui-color-secondary-900: #0a0c0e;
+
+  /* Semantic status */
+  --ui-color-success-500: #2f9e64;
+  --ui-color-success-600: #248552;
+  --ui-color-warning-500: #e6a700;
+  --ui-color-warning-600: #c48d00;
+  --ui-color-danger-500: #e03b3b;
+  --ui-color-danger-600: #c12f2f;
+  --ui-color-info-500: #3b82f6;
+  --ui-color-info-600: #2563eb;
+
+  /* Neutral scale */
+  --ui-color-neutral-0: #ffffff;
+  --ui-color-neutral-50: #f4f5f6;
+  --ui-color-neutral-100: #e9ecee;
+  --ui-color-neutral-200: #d5dade;
+  --ui-color-neutral-300: #b8c0c6;
+  --ui-color-neutral-400: #8a969e;
+  --ui-color-neutral-500: #5a6a74;
+  --ui-color-neutral-600: #3d4f5a;
+  --ui-color-neutral-700: #202e36;
+  --ui-color-neutral-800: #15171c;
+  --ui-color-neutral-900: #0a0c0e;
+
+  /* Semantic surfaces / text */
+  --ui-bg: var(--ui-color-neutral-50);
+  --ui-surface: var(--ui-color-neutral-0);
+  --ui-surface-muted: #eef0f2;
+  --ui-text: var(--ui-color-secondary-700);
+  --ui-text-muted: var(--ui-color-secondary-400);
+  --ui-text-inverse: var(--ui-color-neutral-0);
+  --ui-border: rgba(32, 46, 54, 0.12);
+  --ui-border-strong: rgba(32, 46, 54, 0.22);
+  --ui-focus-ring: rgba(250, 166, 26, 0.45);
+
+  /* Typography */
+  --ui-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ui-font-display: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ui-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --ui-text-xs: 0.75rem;
+  --ui-text-sm: 0.875rem;
+  --ui-text-md: 0.9375rem;
+  --ui-text-base: 1rem;
+  --ui-text-lg: 1.125rem;
+  --ui-text-xl: 1.25rem;
+  --ui-text-2xl: 1.5rem;
+  --ui-text-3xl: 1.875rem;
+  --ui-text-4xl: 2.25rem;
+  --ui-text-5xl: 3rem;
+
+  --ui-font-regular: 400;
+  --ui-font-medium: 500;
+  --ui-font-semibold: 600;
+  --ui-font-bold: 700;
+
+  --ui-leading-tight: 1.15;
+  --ui-leading-snug: 1.35;
+  --ui-leading-normal: 1.6;
+
+  --ui-tracking-tight: -0.02em;
+  --ui-tracking-wide: 0.06em;
+  --ui-tracking-wider: 0.08em;
+
+  /* Spacing / layout */
+  --ui-space-1: 0.25rem;
+  --ui-space-2: 0.5rem;
+  --ui-space-3: 0.75rem;
+  --ui-space-4: 1rem;
+  --ui-space-5: 1.25rem;
+  --ui-space-6: 1.5rem;
+  --ui-space-8: 2rem;
+  --ui-space-10: 2.5rem;
+  --ui-space-12: 3rem;
+  --ui-space-16: 4rem;
+
+  --ui-container: 1120px;
+  --ui-container-wide: 1280px;
+
+  /* Radii */
+  --ui-radius-sm: 10px;
+  --ui-radius-md: 12px;
+  --ui-radius-lg: 16px;
+  --ui-radius-xl: 20px;
+  --ui-radius-pill: 9999px;
+
+  /* Shadows */
+  --ui-shadow-sm: 0 1px 2px rgba(32, 46, 54, 0.04), 0 4px 14px rgba(32, 46, 54, 0.05);
+  --ui-shadow-md: 0 1px 2px rgba(32, 46, 54, 0.04), 0 12px 28px rgba(32, 46, 54, 0.06);
+  --ui-shadow-lg: 0 4px 12px rgba(32, 46, 54, 0.05), 0 20px 44px rgba(32, 46, 54, 0.08);
+  --ui-shadow-xl: 0 12px 28px rgba(32, 46, 54, 0.08), 0 32px 64px rgba(32, 46, 54, 0.12);
+  --ui-shadow-focus: 0 0 0 3px var(--ui-focus-ring);
+  --ui-shadow-primary: 0 10px 28px rgba(250, 166, 26, 0.32);
+
+  /* Motion */
+  --ui-duration-fast: 150ms;
+  --ui-duration-base: 250ms;
+  --ui-duration-slow: 400ms;
+  --ui-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ui-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+}

@@ -1,0 +1,13 @@
+flowchart TB
+  P["DFIR publishes case<br/>for one organization"] --> L{"Previous case<br/>submitted?"}
+  L -- "no" --> LK["Locked"]
+  L -- "yes (or first case)" --> AV["Available<br/>analyst sees Request access"]
+  AV --> RQ["Analyst sends access request<br/>status: pending"]
+  RQ --> D{"DFIR decision<br/>(Access page)"}
+  D -- "approve" --> OP["Case opens<br/>evidence, tasks, upload"]
+  D -- "deny" --> AV
+  OP --> SB["Analyst submits files"]
+  SB --> RV["DFIR reviews<br/>score + note"]
+  RV -- "accepted" --> DN["Points on team board"]
+  RV -- "revision requested" --> SB
+  OP -. "same case shows as open<br/>(read only)" .-> LEAD["Org lead<br/>team dashboard"]

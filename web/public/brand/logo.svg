@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160" role="img" aria-label="DFIR Training Portal">
+  <g fill="none" stroke="#faa61a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 18 L122 36 V78 C122 110 100 132 70 144 C40 132 18 110 18 78 V36 Z"/>
+    <circle cx="66" cy="76" r="20"/>
+    <path d="M81 91 L98 108"/>
+  </g>
+  <text x="150" y="98" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="82" font-weight="800" fill="#ffffff" letter-spacing="2">DFIR</text>
+  <text x="153" y="138" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" font-weight="600" fill="#cfd6dd" letter-spacing="5">TRAINING PORTAL</text>
+</svg>

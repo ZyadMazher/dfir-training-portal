@@ -1,0 +1,42 @@
+erDiagram
+  ORGANIZATIONS ||--o{ USERS : has
+  ORGANIZATIONS ||--o{ CASES : owns
+  ORGANIZATIONS ||--o{ TICKETS : has
+  CASES ||--o{ CASE_EVIDENCE : has
+  CASES ||--o{ DELIVERABLES : asks_for
+  CASES ||--o{ CASE_ACCESS_REQUESTS : gated_by
+  USERS ||--o{ CASE_ACCESS_REQUESTS : makes
+  DELIVERABLES ||--o{ SUBMISSIONS : receives
+  USERS ||--o{ SUBMISSIONS : uploads
+  SUBMISSIONS ||--o{ SUBMISSION_FILES : holds
+  USERS ||--o{ USER_AWARDS : earns
+  AWARD_DEFINITIONS ||--o{ USER_AWARDS : defines
+  USERS ||--o{ LOGIN_CHALLENGES : gets
+  USERS ||--o{ TICKETS : opens
+  USERS ||--o{ AUDIT_LOGS : acts_in
+  USERS {
+    uuid id
+    text role "platform_admin, org_admin, analyst"
+    text mfa_channel "email or sms"
+    bool must_change_password
+    timestamptz password_changed_at
+  }
+  CASES {
+    uuid id
+    text status "draft, published, closed"
+    int sort_order "unlock order"
+  }
+  CASE_ACCESS_REQUESTS {
+    text status "pending, approved, denied"
+  }
+  SUBMISSIONS {
+    text status "draft, submitted, under_review, accepted, revision_requested"
+    int score
+    text reviewer_notes
+  }
+  LOGIN_CHALLENGES {
+    text code_hash
+    int attempts
+    int sends
+    timestamptz expires_at
+  }

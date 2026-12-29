@@ -1,0 +1,16 @@
+flowchart TB
+  REQ(["Request from web app"]) --> RC["request-context<br/>adds a request ID"]
+  RC --> HM["helmet + CORS<br/>one allowed origin"]
+  HM --> RL["rate limit<br/>300 per 15 min per address"]
+  RL --> BP["body parsing<br/>5 MB JSON"]
+  BP --> RT{"Which router?"}
+  RT -- "/api/auth" --> AU["auth: login, sign-in code,<br/>change password"]
+  RT -- "/api/cases, /api/deliverables,<br/>/api/tickets, /api/me,<br/>/api/leaderboard" --> RA["requireAuth"]
+  RT -- "/api/org" --> RO["requireAuth + role org_admin"]
+  RT -- "/api/admin" --> RP["requireAuth + platform_admin"]
+  RA --> LU["live user check<br/>re-read user from database,<br/>reject stale tokens"]
+  RO --> LU
+  RP --> LU
+  LU --> H["route handler<br/>validate input (zod),<br/>organization and access checks,<br/>queries, audit log"]
+  H --> RES(["JSON response or file"])
+  H -. "any error" .-> ER["error handler<br/>generic message + request ID"]

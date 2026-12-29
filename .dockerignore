@@ -1,0 +1,12 @@
+.git
+.gitignore
+**/node_modules
+**/dist
+api/storage
+api/uploads
+**/.env
+**/.env.*
+!.env.example
+.cursor
+terminals
+assets

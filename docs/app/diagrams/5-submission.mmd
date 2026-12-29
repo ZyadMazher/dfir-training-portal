@@ -1,0 +1,26 @@
+sequenceDiagram
+  autonumber
+  actor AN as Analyst
+  participant A as API
+  participant G as Upload guard
+  participant AV as ClamAV
+  participant FS as File storage
+  participant DB as PostgreSQL
+  actor D as DFIR reviewer
+  AN->>A: POST /api/deliverables/{id}/submissions (files)
+  A->>DB: role, organization, case published, unlocked, access approved?
+  A->>A: type and size allowed for this deliverable?
+  A->>G: content check (first bytes match type, no programs)
+  G->>AV: stream file
+  alt threat, mismatch, or scanner down
+    A->>DB: audit "denied" with reason
+    A-->>AN: refused (422 or 503), temp files deleted
+  else clean
+    A->>FS: move to tenants/{org}/cases/{case}/submissions/{id}
+    A->>DB: submission = submitted, file rows, audit
+    A-->>AN: 201
+  end
+  D->>A: PATCH /api/admin/submissions/{id} (score, note)
+  A->>DB: accepted or revision_requested, then award check
+  A-->>D: new awards, if any
+  Note over AN,DB: Accepted scores feed the team board and tiers
